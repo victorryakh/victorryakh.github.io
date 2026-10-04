@@ -1,91 +1,42 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
     <head>
-        <title>Виктор Ряховский ­— Контакты</title>
+        <title>Виктор Ряховский</title>
+        <meta name="description" content="Личная страница с контактами, профилями и ссылками"/>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"/>
         <style>
-            @media (prefers-color-scheme: light) {
-                :root {
-                    --color-background-l: 90%;
-                    --color-text-l: 10%;
-                }
-            }
-            @media (prefers-color-scheme: dark) {
-                :root {
-                    --color-background-l: 5%;
-                    --color-text-l: 95%;
-                }
-            }
-            :root {
-                font-family: sans-serif;
-                --color-background: hsl(0, 0%, var(--color-background-l));
-                --color-background-light: hsl(0, 0%, calc(var(--color-background-l) + 5%));
-                --color-background-shadow: hsl(0, 0%, calc(var(--color-background-l) - 5%));
-                --color-text: hsl(0, 0%, var(--color-text-l));
-            }
             html {
-                background: var(--color-background);
-                color: var(--color-text);
+                font-family: monospace;
+                font-size: 1.5em;
                 height: 100%;
-            }
-            body {
                 display: flex;
-                align-items: center;
                 justify-content: center;
-                margin: 0;
-                height: 100%;
-            }
-            .card {
-                max-width: calc(100% - 20px);
-                max-height: calc(100% - 20px);
-                background: var(--color-background);
-                box-shadow: 5px 5px 10px var(--color-background-shadow), -5px -5px 10px var(--color-background-light);
-                padding: 30px;
-                margin: 20px;
-                border-radius: 30px;
+                align-items: center;
                 text-align: center;
             }
-            .avatar {
+            h1, span {
                 display: block;
-                border-radius: 100%;
-                width: 8rem;
-                margin: auto;
-                filter: grayscale(0.25);
+                font-size: 1em;
+                font-weight: normal;
+                margin: 1em 0;
             }
-            .content {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
+            table {
+                text-align: left;
+                border-spacing: 2ex 1em;
             }
-            .link {
-                display: block;
-                margin: 10px;
+            a {
                 color: green;
             }
         </style>
-        <script>
-            document.addEventListener("DOMContentLoaded", _ => {
-                if (navigator.language.startsWith("en")) {
-                    document.title                                = "Victor Ryakhovskiy — Contacts";
-                    document.getElementById("fullname").innerText = "Victor Ryakhovskiy";
-                }
-            });
-        </script>
-    </head>
-    <body>
-        <div class="card">
-            ​<picture>
-                <source srcset="avatar.avif" type="image/avif"/>
-                <img class="avatar" src="avatar.jpg" alt="My photo"/>
-            </picture>
-            <h1 id="fullname">Виктор Ряховский</h1>
-            <div class="content">
-                <a class="link" href="https://t.me/victorryakh" target="_blank">Telegram</a>
-                <a class="link" href="https://vk.com/victorryakh" target="_blank">VK</a>
-                <a class="link" href="https://instagram.com/victorryakh" target="_blank">Instagram</a>
-                <a class="link" href="https://open.spotify.com/user/ticr33cm3sq2lckf8vqm9qany" target="_blank">Spotify</a>
-            </div>
-        </div>
-    </body>
+</head>
+<body>
+  <h1>Виктор Ряховский</h1>
+  <table>
+      <tr><td>Общение</td><td><a href="https://t.me/victorryakh" target="_blank">Telegram</a></td></tr>
+      <tr><td>Работа</td><td><a href="https://hh.ru/resume/895a2dffff0879f4d10039ed1f5449504b6a67" target="_blank">hh.ru</a>, <a href="https://www.linkedin.com/in/victorryakh/" target="_blank">LinkedIn</a></td></tr>
+      <tr><td>Соцсети</td><td><a href="https://instagram.com/victorryakh" target="_blank">Instagram</a>, <a href="https://vk.com/victorryakh" target="_blank">VK</a></td></tr>
+  </table>
+  <span>💚</span>
+</body>
 </html>
