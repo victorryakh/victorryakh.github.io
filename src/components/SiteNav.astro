@@ -1,0 +1,39 @@
+---
+const pages = [
+  { href: '/', label: 'Главная' },
+  { href: '/about/', label: 'Обо мне' },
+];
+
+// GitHub Pages may expose the same route with or without a trailing slash.
+const normalize = (path: string) => path.replace(/\/+$/, '') || '/';
+const currentPath = normalize(Astro.url.pathname);
+---
+<nav aria-label="Основная навигация">
+  {pages.map(({ href, label }) => (
+    <a href={href} aria-current={currentPath === normalize(href) ? 'page' : undefined}>
+      {label}
+    </a>
+  ))}
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5em 1.25em;
+    margin: 1em 0 0;
+    font-size: 0.8em;
+  }
+
+  a[aria-current="page"] {
+    color: inherit;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  a:focus-visible {
+    outline: 2px solid green;
+    outline-offset: 3px;
+  }
+</style>

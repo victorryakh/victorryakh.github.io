@@ -5,6 +5,7 @@ interface Props {
 }
 const { title, description } = Astro.props;
 import '../styles/global.css';
+import SiteNav from '../components/SiteNav.astro';
 ---
 <!doctype html>
 <html lang="ru">
@@ -15,6 +16,9 @@ import '../styles/global.css';
     <meta name="description" content={description} />
   </head>
   <body>
-    <slot />
+    <main>
+      <slot />
+    </main>
+    <SiteNav />
   </body>
 </html>
