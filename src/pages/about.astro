@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { title } from '../data/links.mjs';
+
+const description = 'Обо мне и об этом сайте.';
+---
+<BaseLayout title={`Обо мне — ${title}`} description={description}>
+  <article>
+    <h1>Обо мне</h1>
+    <p>Меня зовут {title}.</p>
+    <p>Мне интересны технологии, открытое программное обеспечение и самостоятельное размещение сервисов.</p>
+    <h2>Об этом сайте</h2>
+    <p>Это моя личная страница и пространство для экспериментов с веб-разработкой. Сайт построен на Astro и опубликован на GitHub Pages.</p>
+  </article>
+</BaseLayout>
+
+<style>
+  article {
+    max-width: 38ch;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  h1 {
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 1em;
+    font-weight: normal;
+    margin: 1.5em 0 0.5em;
+  }
+
+  p {
+    font-size: 0.8em;
+    line-height: 1.65;
+  }
+</style>

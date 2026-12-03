@@ -18,3 +18,21 @@ test('static homepage contains the existing content', () => {
     }
   }
 });
+
+const about = readFileSync(new URL('../dist/about/index.html', import.meta.url), 'utf8');
+
+test('about page is generated with a title and content', () => {
+  assert.match(about, /<title>Обо мне — /);
+  assert.ok(about.includes(title));
+  assert.ok(about.includes('Об этом сайте'));
+});
+
+test('shared navigation links both pages and marks the current route', () => {
+  for (const page of [html, about]) {
+    assert.match(page, /<nav\b/);
+    assert.match(page, /href="\/"(?:\s|>)/);
+    assert.match(page, /href="\/about\/"(?:\s|>)/);
+  }
+  assert.match(html, /<a\b(?=[^>]*href="\/")(?=[^>]*aria-current="page")[^>]*>/);
+  assert.match(about, /<a\b(?=[^>]*href="\/about\/")(?=[^>]*aria-current="page")[^>]*>/);
+});
