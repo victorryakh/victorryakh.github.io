@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LinkTable from '../components/LinkTable.astro';
+import { title, description } from '../data/links.mjs';
+---
+<BaseLayout title={title} description={description}>
+  <h1>{title}</h1>
+  <LinkTable />
+  <span>💚</span>
+</BaseLayout>
