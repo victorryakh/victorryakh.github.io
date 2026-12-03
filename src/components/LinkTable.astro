@@ -1,0 +1,15 @@
+---
+import { groups } from '../data/links.mjs';
+---
+<table>
+  <tbody>
+    {groups.map(({ label, links }) => (
+      <tr>
+        <td>{label}</td>
+        <td>{links.map(({ href, label: linkLabel }, index) => (
+          <>{index > 0 && ', '}<a href={href} target="_blank" rel="noopener noreferrer">{linkLabel}</a></>
+        ))}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
